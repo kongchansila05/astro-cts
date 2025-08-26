@@ -9,6 +9,9 @@ export default defineConfig({
       // e.g. reactivityTransform: true,
     }),
   ],
+  image: {
+    domains: ['cts-sport.com'],
+  },
   output: 'server', // Enable SSR
   adapter: node({ mode: 'standalone' }),
   site: process.env.PUBLIC_SITE_URL || 'https://astro-frontend-production.up.railway.app',

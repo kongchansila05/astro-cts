@@ -6,8 +6,24 @@
   src: url(https://fonts.gstatic.com/s/koulen/v29/AMOQz46as3KIBPemjno8ouY.woff2) format('woff2');
   unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
 }
+@font-face {
+  font-family: 'Dangrek';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/src/assets/fonts/Koulen.woff2') format('woff2');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+/* khmer */
+/* English */
+/* English */
 body{
-  font-family: Koulen, Arial, Helvetica, sans-serif;
+    font-family: Dangrek, Roboto;
+}
+nav .navbar-nav .nav-link,main h1{
+  font-family: Koulen, Roboto;
+}
+a{
+  text-decoration: none;
 }
 .bg-nav-header{
   background-color: #131323;

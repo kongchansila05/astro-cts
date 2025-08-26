@@ -2,21 +2,20 @@
 import Layout from "../layouts/Layout.astro"
 import ArticleCard from "../components/client/ArticleCard.astro";
 import CardHighlights from "../components/client/CardHighlights.astro";
-import DeepDives from "../components/client/DeepDives.vue";
+import  DeepDivesCard  from '../components/client/DeepDivesCard.astro';
 import Popup from "../components/client/Popup.astro";
 import type { NewsItem } from "../types/news";
 import type { HighlightsItem } from "../types/highlights";
 
 // const apiUrl = "https://wwb99-golang-production.up.railway.app/api/news_home";
 
-const apiUrlNews = import.meta.env.API_ORIGIN;
-const apiUrlHighlights = import.meta.env.API_ORIGIN;
+const ApiUrl = import.meta.env.API_ORIGIN;
 
 // Fetch news server-side
 let news: NewsItem[] = [];
 let highlights: HighlightsItem[] = [];
 try {
-  const resNews = await fetch(`${apiUrlNews}/api/news_home`, { cache: "no-store" });
+  const resNews = await fetch(`${ApiUrl}/api/news_home`, { cache: "no-store" });
   if (resNews.ok) {
     news = (await resNews.json()) as NewsItem[];
   } else {
@@ -27,7 +26,7 @@ try {
 }
 
 try {
-  const resHighlights = await fetch(`${apiUrlHighlights}/api/highlights_home`, { cache: "no-store" });
+  const resHighlights = await fetch(`${ApiUrl}/api/highlights_home`, { cache: "no-store" });
   if (resHighlights.ok) {
     highlights = (await resHighlights.json()) as HighlightsItem[];
     
@@ -60,7 +59,7 @@ const canonical = new URL("/", Astro.site).toString();
 >
 <!-- <Popup /> -->
 <section class="LatestNews">
-  <DeepDives client:visible news={news} />
+  <DeepDivesCard news={news} />
 </section>
 <section class="ArticleCard">
   <div class="container px-4 py-4">
